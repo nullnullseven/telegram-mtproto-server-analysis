@@ -1,1 +1,5 @@
-# telegram-mtproto-server-analysis
+**EN:**
+An investigation into what user data an MTProto server (the Telegram protocol) actually stores. It shows that cloud messages sit in the database in plaintext across three copies; "delete for everyone" and history clearing are merely soft flags (`deleted = true`) while the text stays; device keys are stored as raw bytes; secret-chat ciphertext and metadata are kept indefinitely; and reaction preference counters are never erased. All claims were verified through a live experiment with two test accounts on a self-hosted server instance.
+
+**RU:**
+Исследование того, какие данные о пользователях реально хранит сервер MTProto (протокол Telegram). Показано, что облачные сообщения лежат в базе открытым текстом в трёх копиях, «удаление у всех» и очистка истории — лишь мягкие пометки (`deleted = true`), а текст остаётся; ключи устройств хранятся сырыми байтами; шифртекст и метаданные секретных чатов хранятся бессрочно; счётчики реакций не стираются. Всё проверено живым экспериментом с двумя тестовыми аккаунтами на собственной инсталляции сервера.
