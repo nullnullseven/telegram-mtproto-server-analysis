@@ -117,3 +117,5 @@ UPDATE encrypted_message_queue SET acked = true
 ### Вывод: 
 
 Сервер MTProto несет огромную опасность для приватности пользователей. Не используйте Telegram для приватной переписки.
+
+Также смотри https://www.whonix.org/wiki/Telegram
