@@ -115,3 +115,5 @@ Phase 3 (message deletion): nothing in the "taste journal" changed.
 ### Conclusion
 
 An MTProto server poses a serious privacy risk to users. Do not use Telegram for private correspondence.
+
+Also see https://www.whonix.org/wiki/Telegram
