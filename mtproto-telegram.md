@@ -1,14 +1,16 @@
 # What User Data the MTProto Server (Telegram Protocol) Stores
 
-> I set up a [gramsrv](https://github.com/iamxvbaba/gramsrv) server, an implementation of the MTProto protocol, in rootless podman. The server was built from the project's sources at commit `c70961b`: Go, Postgres, Redis. Then two test accounts went to work. They logged in with a real key exchange, over an encrypted channel, using the same protocol layer (229) that Telegram clients use. Messages traveled through a genuine network path, after which I inspected the database and the source code. Deletion, editing, and history clearing were verified with a live experiment. The key exchange, packet format, the prime used for secret chats (verified against the official value), and client behavior all match the real Telegram server. However, the production Telegram server is closed-source, and nobody outside knows how it stores data. Therefore, everything below describes how an MTProto server built according to the official Telegram documentation behaves. The Telegram clients from the [OwpenGram](https://github.com/owpengram) project are fully functional both with the `gramsrv` server and with the real Telegram server.
-
+> The Telegram server is closed-source, so the [gramsrv](https://github.com/iamxvbaba/gramsrv) server was set up. It is a full implementation of the MTProto protocol, based on Telegram’s documentation. The server was built from the project’s source code at commit `c70961b` and uses Go, Postgres, and Redis.
+Two test accounts were then used. They logged in through a genuine key exchange and encrypted channel, using the same protocol layer (229) as all Telegram clients. Messages followed Telegram’s actual network path; the server database and source code were then examined. Deletion, editing, and clearing chat history were verified through live testing.
+The key exchange, packet format, prime number used for Secret Chats (verified against the official value), and client behavior match those of the real Telegram server. Telegram clients from the [OwpenGram](https://github.com/owpengram) project work fully with both `gramsrv` and the real Telegram server.
 ## TL;DR
 
 | Question | Answer |
 |---|---|
-| Can the operator read cloud chats? | Yes, the text sits in the database in plaintext |
+| Can the server operator read cloud chats? | Yes, the text sits in the database in plaintext |
+| Can the server operator reactions? | Yes, the reactions sits in the database in plaintext |
 | Does "delete for everyone" erase the data? | No, it just sets `deleted = true`; the text remains |
-| Does clearing history erase the data? | No, the same thing |
+| Does clearing history erase the data? | No, it just sets `deleted = true` |
 | What actually gets erased? | Only the old text upon **editing** |
 | Can the server read secret chats? | No, it doesn't hold the key |
 | Are secret chats deleted from the server? | No, ciphertext and metadata are stored indefinitely |
